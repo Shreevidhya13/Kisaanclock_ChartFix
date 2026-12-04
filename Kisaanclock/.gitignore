@@ -1,0 +1,15 @@
+# Secrets and local environment
+backend/.env
+backend/data/.secret
+
+# Python runtime
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Local editor / OS files
+.DS_Store
+Thumbs.db
+backend/data/*.db
+*.pyc

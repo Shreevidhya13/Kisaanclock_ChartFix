@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kisaanclock — Farmer login</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌾</text></svg>">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="auth">
+<div class="auth">
+  <section class="auth-hero">
+    <div class="logo"><i>🌾</i> Kisaanclock</div>
+    <div>
+      <h1 data-i18n="tagline">Sow for the price, not just the season.</h1>
+      <p data-i18n="hero_p"></p>
+      <ul><li data-i18n="f1"></li><li data-i18n="f2"></li><li data-i18n="f3"></li><li data-i18n="f4"></li><li data-i18n="f5"></li></ul>
+    </div>
+    <div class="small" style="position:relative;z-index:1;opacity:.85">Kisaanclock · HarvestWindow</div>
+  </section>
+  <section class="auth-panel">
+    <div class="auth-card">
+      <div class="row spread" style="margin-bottom:1rem">
+        <h2 style="margin:0">🌱 Farmer</h2>
+        <div class="lang"><button data-lang="en">EN</button><button data-lang="kn">ಕನ್ನಡ</button></div>
+      </div>
+      <div class="seg"><button id="tab-login" class="on" data-i18n="login">Log in</button><button id="tab-register" data-i18n="register">Register</button></div>
+
+      <form id="login-form">
+        <div class="field"><label data-i18n="email">Email</label><input type="email" id="l-email" required autocomplete="email"></div>
+        <div class="field"><label data-i18n="password">Password</label><input type="password" id="l-pass" required autocomplete="current-password"></div>
+        <button class="btn block" type="submit" data-i18n="login">Log in</button>
+      </form>
+
+      <form id="register-form" class="hidden">
+        <div class="field"><label data-i18n="name">Full name</label><input id="r-name" required></div>
+        <div class="grid g2" style="gap:.75rem">
+          <div class="field"><label data-i18n="email">Email</label><input type="email" id="r-email" required></div>
+          <div class="field"><label data-i18n="phone">Phone</label><input id="r-phone" inputmode="tel"></div>
+        </div>
+        <div class="grid g2" style="gap:.75rem">
+          <div class="field"><label data-i18n="district">District</label><select id="r-district"></select></div>
+          <div class="field"><label data-i18n="taluk">Taluk</label><select id="r-taluk"></select></div>
+        </div>
+        <div class="field"><label data-i18n="password">Password</label><input type="password" id="r-pass" minlength="6" required autocomplete="new-password"></div>
+        <button class="btn block" type="submit" data-i18n="register">Register</button>
+      </form>
+
+      <div class="demo-box"><b data-i18n="demo">Demo farmer</b>: farmer@kisaanclock.com / farmer123
+        <button class="chip" id="fill-demo" type="button" style="margin-left:.4rem">fill</button></div>
+      <p class="small center" style="margin-top:1.2rem"><a href="../admin/" data-i18n="admin_link">Admin login →</a></p>
+    </div>
+  </section>
+</div>
+<script src="js/config.js"></script><script src="js/api.js"></script><script src="js/i18n.js"></script><script src="js/auth.js"></script>
+</body>
+</html>

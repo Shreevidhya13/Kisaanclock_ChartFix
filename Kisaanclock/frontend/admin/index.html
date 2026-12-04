@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kisaanclock Admin — Login</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛠️</text></svg>">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="auth">
+<div class="auth">
+  <section class="auth-hero">
+    <div class="logo"><i>🛠️</i> Kisaanclock <span class="admin-tag">ADMIN</span></div>
+    <div>
+      <h1>Run the data behind every harvest decision.</h1>
+      <p>Upload mandi price history, manage crops and task plans, watch farmer activity and sowing intentions.</p>
+      <ul><li>Upload Agmarknet / data.gov.in CSVs</li><li>Edit crop duration, yield and spoilage</li><li>Manage farmers and admins</li></ul>
+    </div>
+    <div class="small" style="position:relative;z-index:1;opacity:.85">Restricted area · authorised staff only</div>
+  </section>
+  <section class="auth-panel">
+    <div class="auth-card">
+      <h2>🔐 Admin login</h2>
+      <p class="muted">This login is separate from the farmer app. Farmer accounts cannot sign in here.</p>
+      <form id="form">
+        <div class="field"><label>Admin email</label><input type="email" id="email" required autocomplete="username"></div>
+        <div class="field"><label>Password</label><input type="password" id="pass" required autocomplete="current-password"></div>
+        <button class="btn block" type="submit">Log in</button>
+      </form>
+      <div class="demo-box">Default admin: admin@kisaanclock.com / admin123 <button class="chip" id="fill" type="button">fill</button><br>Change this password after first login (Admins tab → add a new admin).</div>
+      <p class="small center" style="margin-top:1.2rem"><a href="../user/">← Farmer app</a></p>
+    </div>
+  </section>
+</div>
+<script src="js/config.js"></script><script src="js/api.js"></script>
+<script>
+if (localStorage.getItem(TOKEN_KEY)) api("/api/admin/me").then(() => location.href = "dashboard.html").catch(() => {});
+$("#fill").onclick = () => { $("#email").value = "admin@kisaanclock.com"; $("#pass").value = "admin123"; };
+$("#form").onsubmit = e => { e.preventDefault(); withBusy(e.submitter, async () => {
+  const r = await api("/api/admin/login", { method: "POST", auth: false, body: { email: $("#email").value, password: $("#pass").value } });
+  localStorage.setItem(TOKEN_KEY, r.token); location.href = "dashboard.html"; }); };
+</script>
+</body>
+</html>

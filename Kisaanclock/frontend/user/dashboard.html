@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kisaanclock — Farmer dashboard</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌾</text></svg>">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="app">
+<div class="shell">
+  <aside class="side">
+    <div class="logo"><i>🌾</i> Kisaanclock</div>
+    <nav class="nav" id="nav">
+      <button data-tab="advice"><span class="ic">🌱</span><span data-i18n="advice">Crop Advisor</span></button>
+      <button data-tab="market"><span class="ic">🤝</span><span data-i18n="market">Sell to Admin</span></button>
+      <button data-tab="store"><span class="ic">🛒</span><span data-i18n="store">Farm Store</span></button>
+      <button data-tab="planner" class="on"><span class="ic">📅</span><span data-i18n="planner">Planner</span></button>
+      <button data-tab="sell"><span class="ic">⚖️</span><span data-i18n="sell">Sell or Wait</span></button>
+      <button data-tab="tasks"><span class="ic">🌦️</span><span data-i18n="tasks">Tasks & Weather</span></button>
+      <button data-tab="ask"><span class="ic">💬</span><span data-i18n="ask">Ask</span></button>
+      <button data-tab="plans"><span class="ic">📋</span><span data-i18n="plans">My Plans</span></button>
+    </nav>
+    <div class="foot" data-i18n="footer_note">Past-year patterns, not price guarantees.</div>
+  </aside>
+
+  <main class="main">
+    <div class="topbar">
+      <div><h1 style="margin:0"><span data-i18n="hello">Hello</span>, <span id="who"></span> 👋</h1><span class="muted small" id="today"></span></div>
+      <div class="row">
+        <div class="lang"><button data-lang="en">EN</button><button data-lang="kn">ಕನ್ನಡ</button></div>
+        <button class="btn ghost sm" id="logout" data-i18n="logout">Log out</button>
+      </div>
+    </div>
+
+    <div class="card"><div class="context">
+      <div><label data-i18n="district">District</label><select id="c-district"></select><input id="c-district-other" class="hidden" data-i18n-ph="district_placeholder" placeholder="Enter district name" style="margin-top:.45rem"></div>
+      <div><label data-i18n="taluk">Taluk</label><select id="c-taluk"></select><input id="c-taluk-other" class="hidden" data-i18n-ph="taluk_placeholder" placeholder="Enter taluk name" style="margin-top:.45rem"></div>
+      <div><label data-i18n="crop">Crop</label><select id="c-crop"></select><input id="c-crop-other" class="hidden" data-i18n-ph="other_crop_placeholder" placeholder="Enter crop name" style="margin-top:.45rem"></div>
+      <div><label data-i18n="acres">Land (acres)</label><input id="c-acres" type="number" min="0.1" step="0.1" value="2"></div>
+    </div><div id="ctx-warn" class="banner warn hidden" style="margin-top:.8rem"></div></div>
+
+    <!-- CROP ADVISOR -->
+    <section id="tab-advice" class="hidden">
+      <div class="card"><h2 data-i18n="advisor_title">🌱 Smart crop & season advisor</h2><p class="muted" data-i18n="advisor_intro">Enter field conditions to compare suitable crops, duration, water needs and sample market prices.</p>
+        <div class="grid g4">
+          <div class="field"><label data-i18n="soil_type">Soil type</label><select id="a-soil"><option value="any" data-i18n="soil_any">Not sure / any</option><option value="laterite" data-i18n="soil_laterite">Laterite</option><option value="loamy" data-i18n="soil_loamy">Loamy</option><option value="red soil" data-i18n="soil_red">Red soil</option><option value="sandy loam" data-i18n="soil_sandy">Sandy loam</option><option value="__other__">Other…</option></select><input id="a-soil-other" class="hidden" data-i18n-ph="other_soil_placeholder" placeholder="Enter soil type" style="margin-top:.45rem"></div>
+          <div class="field"><label data-i18n="water_available">Available seasonal water (mm, estimate)</label><input id="a-water" type="number" min="100" value="500"></div>
+          <div class="field"><label data-i18n="season">Season</label><select id="a-season"><option value="kharif" data-i18n="kharif">Kharif / monsoon</option><option value="rabi" data-i18n="rabi">Rabi / winter</option><option value="summer" data-i18n="summer">Summer</option><option value="any" data-i18n="season_any">Any / not sure</option><option value="__other__">Other…</option></select><input id="a-season-other" class="hidden" data-i18n-ph="other_season_placeholder" placeholder="Enter season" style="margin-top:.45rem"></div>
+          <div class="field" style="align-self:end"><button class="btn" id="a-run" data-i18n="find_crops">Find suitable crops</button></div>
+        </div><div id="advice-out" style="margin-top:1rem"></div>
+        <p class="small muted" data-i18n="advisor_note">Weather panel under “Tasks & Weather” shows the 7-day forecast. Seasonal climate and soil suitability are indicative; confirm locally with KVK.</p>
+      </div>
+    </section>
+
+    <!-- FARMER MARKETPLACE -->
+    <section id="tab-market" class="hidden">
+      <div class="card"><h2 data-i18n="market_submit_title">📦 Submit harvested crop to admin / buyer desk</h2><div class="grid g3">
+        <div class="field"><label data-i18n="crop_name">Crop</label><select id="m-crop"></select><input id="m-crop-other" class="hidden" data-i18n-ph="other_crop_placeholder" placeholder="Enter crop name" style="margin-top:.45rem"></div><div class="field"><label data-i18n="quantity_quintals">Quantity (quintals)</label><input id="m-qty" type="number" min="0.1" step="0.1" value="10"></div><div class="field"><label data-i18n="asking_price">Your asking price (₹/quintal)</label><input id="m-price" type="number" min="1" value="2500"></div>
+        <div class="field"><label data-i18n="quality_grade">Quality / grade</label><input id="m-quality" data-i18n-ph="quality_placeholder" placeholder="e.g. Grade A, clean and sorted"></div><div class="field"><label data-i18n="harvest_ready">Harvest / ready date</label><input id="m-date" type="date"></div><div class="field"><label data-i18n="notes">Notes</label><input id="m-notes" data-i18n-ph="notes_placeholder" placeholder="Packaging, moisture, pickup details"></div>
+      </div><button class="btn" id="m-submit" data-i18n="offer_send">Send offer to admin</button><p class="small muted" data-i18n="market_help">Admin reviews the offer and can accept, reject or propose a different price. You decide whether to accept a counter-offer.</p></div>
+      <div class="card"><div class="row spread"><h2 data-i18n="market_responses">🔔 Offers & admin responses</h2><button class="btn ghost sm" id="m-refresh" data-i18n="refresh">Refresh</button></div><div id="m-notices"></div><div id="m-listings"></div></div>
+    </section>
+
+    <!-- FARM INPUTS & EQUIPMENT STORE -->
+    <!--<section id="tab-store" class="hidden">
+      <div class="card">
+        <h2>🛒 Farmer online store</h2>
+        <p class="muted">Browse seeds, saplings, tools, irrigation supplies and farm equipment. Send a request to the store team for availability and pricing.</p>
+        <div class="grid g3">
+          <div class="field"><label>Category</label><select id="shop-category"><option value="all">All categories</option><option>Seeds</option><option>Saplings</option><option>Fertilizers</option><option>Equipment</option><option>Irrigation</option></select></div>
+          <div class="field"><label>Search items</label><input id="shop-search" placeholder="Search seeds, pump, saplings…"></div>
+          <div class="field" style="align-self:end"><button class="btn" id="shop-refresh">Show items</button></div>
+        </div>
+        <div id="shop-items" class="grid g3"></div>
+      </div>
+      <div class="card">
+        <h2>📨 My store requests</h2>
+        <p class="small muted">Requests are not payments or confirmed purchases. The seller must confirm stock, final price and delivery.</p>
+        <div id="shop-requests"></div>
+      </div>
+    </section>    -->
+
+
+<!-- FARM INPUTS & EQUIPMENT STORE -->
+<section id="tab-store" class="hidden">
+  <div class="card">
+    <h2 data-i18n="shop_title">🛒 Farmer online store</h2>
+
+    <p class="muted" data-i18n="shop_intro">
+      Browse seeds, saplings, tools, irrigation supplies and farm equipment.
+      Send a request to the store team for availability and pricing.
+    </p>
+
+    <div class="grid g3">
+      <div class="field">
+        <label data-i18n="shop_category">Category</label>
+        <select id="shop-category">
+          <option value="all" data-i18n="cat_all">All categories</option>
+          <option value="Seeds" data-i18n="cat_seeds">Seeds</option>
+          <option value="Saplings" data-i18n="cat_saplings">Saplings</option>
+          <option value="Fertilizers" data-i18n="cat_fertilizers">Fertilizers</option>
+          <option value="Equipment" data-i18n="cat_equipment">Equipment</option>
+          <option value="Irrigation" data-i18n="cat_irrigation">Irrigation</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label data-i18n="shop_search">Search items</label>
+        <input id="shop-search"
+          data-i18n-ph="shop_search_ph"
+          placeholder="Search seeds, pump, saplings...">
+      </div>
+
+      <div class="field" style="align-self:end">
+        <button class="btn" id="shop-refresh" data-i18n="shop_show">
+          Show items
+        </button>
+      </div>
+    </div>
+
+    <div id="shop-items" class="grid g3"></div>
+  </div>
+
+  <div class="card">
+    <h2 data-i18n="shop_requests">📨 My store requests</h2>
+    <p class="small muted" data-i18n="shop_disclaimer">
+      Requests are not confirmed purchases. The seller must confirm stock,
+      final price and delivery.
+    </p>
+    <div id="shop-requests"></div>
+  </div>
+</section>
+
+
+    <!-- PLANNER + GLUT -->
+    <section id="tab-planner">
+      <div class="card">
+        <div class="row spread"><h2>📅 <span data-i18n="planner">Planner</span> <span class="badge tag">HarvestWindow</span></h2>
+          <button class="btn" id="run-planner" data-i18n="analyse">Analyse harvest windows</button></div>
+        <div id="planner-out"><div class="empty">Choose district and crop, then press the button.</div></div>
+      </div>
+      <div class="card hidden" id="glut-card">
+        <h2>🚦 <span data-i18n="glut_title">Glut-risk meter</span></h2>
+        <div id="glut-out"></div>
+      </div>
+    </section>
+
+    <!-- SELL OR WAIT -->
+    <section id="tab-sell" class="hidden">
+      <div class="card">
+        <h2>⚖️ <span data-i18n="sell_title">Sell now, sell far, or wait?</span></h2>
+        <div class="grid g3">
+          <div class="field"><label data-i18n="mandi_a">Nearest mandi</label><select id="s-ma"></select></div>
+          <div class="field"><label data-i18n="mandi_b">Farther mandi</label><select id="s-mb"></select></div>
+          <div class="field"><label data-i18n="qty">Quantity (quintals)</label><input id="s-qty" type="number" min="0.1" step="0.1" value="20"></div>
+          <div class="field"><label data-i18n="price_a">Price A</label><input id="s-pa" type="number" min="0" placeholder="auto"><span class="small muted" data-i18n="leave_blank"></span></div>
+          <div class="field"><label data-i18n="price_b">Price B</label><input id="s-pb" type="number" min="0" placeholder="auto"></div>
+          <div class="field"><label data-i18n="transport">Transport</label><input id="s-tr" type="number" min="0" value="150"></div>
+          <div class="field"><label data-i18n="wait_days">Days</label><input id="s-wd" type="number" min="1" max="30" value="5"></div>
+        </div>
+        <button class="btn" id="run-sell" data-i18n="calc">Calculate</button>
+        <div id="sell-out" style="margin-top:1rem"></div>
+      </div>
+    </section>
+
+    <!-- TASKS + WEATHER -->
+    <section id="tab-tasks" class="hidden">
+      <div class="card">
+        <h2>🌦️ <span data-i18n="weather_title">7-day weather</span> <span class="muted small" id="w-place"></span></h2>
+        <div id="weather-current" class="banner" style="margin-bottom:.8rem">Loading live local weather…</div>
+        <div id="weather-out" class="days"></div>
+        <div id="weather-alert" class="banner alert hidden" style="margin-top:.8rem"></div>
+      </div>
+      <div class="card">
+        <h2>🌱 <span data-i18n="tasks_title">Crop task plan</span></h2>
+        <div class="grid g3" style="margin-bottom:.8rem">
+          <div class="field"><label data-i18n="use_plan">Use my saved plan</label><select id="t-plan"><option value="">—</option></select></div>
+          <div class="field"><label data-i18n="sow_date">Sowing date</label><input id="t-date" type="date"></div>
+          <div class="field" style="align-self:end"><button class="btn" id="run-tasks" data-i18n="select">Select</button></div>
+        </div>
+        <div id="tasks-out"></div>
+      </div>
+    </section>
+
+    <!-- ASK -->
+    <section id="tab-ask" class="hidden">
+      <div class="card">
+        <h2>💬 <span data-i18n="ask_title">Ask</span></h2>
+        <div class="chips"><button class="chip" data-i18n="ch1"></button><button class="chip" data-i18n="ch2"></button><button class="chip" data-i18n="ch3"></button></div>
+        <div class="chat" id="chat"></div>
+        <div class="row" style="flex-wrap:nowrap"><input id="ask-in" data-i18n-ph="ask_ph"><button class="btn gold" id="mic" title="Voice">🎤</button><button class="btn" id="ask-send" data-i18n="send">Send</button></div>
+        <p class="small muted" style="margin-top:.7rem" data-i18n="ask_note"></p>
+      </div>
+    </section>
+
+    <!-- PLANS -->
+    <section id="tab-plans" class="hidden"><div id="plans-out"></div></section>
+  </main>
+</div>
+<script src="js/config.js"></script><script src="js/api.js"></script><script src="js/i18n.js"></script><script src="js/charts.js"></script><script src="js/app.js"></script><script src="js/market.js"></script>
+</body>
+</html>
